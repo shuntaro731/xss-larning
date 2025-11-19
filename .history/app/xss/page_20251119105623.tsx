@@ -1,0 +1,19 @@
+"use client";
+
+import { useState } from "react";
+
+export default function Page() {
+  const [html, setHtml] = useState<string>("");
+
+  const setExample = () => {
+    setHtml('<p><b>こんにちは!</b>\n <script>alert("XSS Attack")</script></p>');
+  };
+
+  const setExample2 = () => {
+    setHtml(
+      "<p>画像をエラーを使ったXSS Attack!: </p>\n" +
+        '<img src="x" onerror=("<script>alert("XSS Attack")</script>") />'
+    );
+  };
+  return <div></div>;
+}
