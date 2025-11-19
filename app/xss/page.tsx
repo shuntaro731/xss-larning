@@ -14,9 +14,10 @@ export default function Page() {
   const setExample2 = () => {
     setHtml(
       "<p>画像エラーを使ったXSS Attack!: </p>\n" +
-        '<img src="x" onerror=("<script>alert("XSS Attack")</script>") />'
+        '<img src="x" onerror="alert(\'XSS Attack\')" />'
     );
   };
+
   return (
     <div
       style={{
@@ -37,7 +38,7 @@ export default function Page() {
       <textarea
         value={html}
         onChange={(e) => setHtml(e.target.value)}
-        placeholder={`例: <script>alert("XSS")</script>`}
+        placeholder={`例: <script>alert("XSS")</scripalert>`}
       />
       <div style={{ marginBottom: 16 }}>
         <button

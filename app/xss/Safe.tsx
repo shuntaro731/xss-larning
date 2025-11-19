@@ -1,5 +1,5 @@
 "use client";
-import DOMPurify from "dompurify";
+import DOMPurify from "isomorphic-dompurify";
 
 export default function Safe({ html }: { html: string }) {
   const cleanHTML = DOMPurify.sanitize(html);
